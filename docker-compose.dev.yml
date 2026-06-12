@@ -1,0 +1,12 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: products-recommendation-qdrant-dev
+    ports:
+      - "127.0.0.1:8456:6333"
+    volumes:
+      - qdrant_storage_dev:/qdrant/storage
+    restart: unless-stopped
+
+volumes:
+  qdrant_storage_dev:
