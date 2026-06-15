@@ -18,7 +18,7 @@ services:
       BACK_RELOAD: "false"
       QDRANT_HOST: qdrant
       QDRANT_PORT: 6333
-      BACK_CORS_ORIGINS: http://localhost:8454,http://127.0.0.1:8454
+      BACK_CORS_ORIGINS: http://localhost:8454,http://127.0.0.1:8454,https://products_reco.cserv.space
       EMBEDDING_ALLOW_DOWNLOAD: "true"
       HF_HOME: /app/.cache/huggingface
     ports:
@@ -35,8 +35,6 @@ services:
       context: ./front
       args:
         NEXT_PUBLIC_INSTANT_APP_ID: ${NEXT_PUBLIC_INSTANT_APP_ID:-d961abb3-53a5-4e8e-9377-e1100817a26e}
-        NEXT_PUBLIC_BACKEND_URL: http://127.0.0.1:8455
-        NEXT_PUBLIC_APP_URL: http://localhost:8454
     container_name: products-recommendation-front
     environment:
       COPILOTKIT_AGENT_URL: http://back:8455/copilotkit

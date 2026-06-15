@@ -37,7 +37,7 @@ class Settings:
     admin_password: str | None = os.getenv("ADMIN_PASSWORD")
 
     gemini_api_key: str | None = os.getenv("GEMINI_API_KEY")
-    litellm_model: str = os.getenv("LITELLM_MODEL", "gemini/gemini-3-flash-preview")
+    litellm_model: str = os.getenv("LITELLM_MODEL", "gemini/gemini-2.5-flash")
 
     qdrant_host: str = os.getenv("QDRANT_HOST", "localhost")
     qdrant_port: int = int(os.getenv("QDRANT_PORT", "8456"))
